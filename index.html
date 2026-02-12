@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Game Pembelajaran PAUD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #764ba2;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+
+        /* Filter Buttons */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            background: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* Game Cards Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.3), transparent);
+        }
+
+        .game-content {
+            padding: 20px;
+        }
+
+        .game-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .game-title {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .game-description {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .play-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            color: #666;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-btn {
+                font-size: 0.9em;
+                padding: 10px 20px;
+            }
+        }
+
+        /* Hidden class for filtering */
+        .hidden {
+            display: none;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .empty-state h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            color: #666;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🎮 Katalog Game Pembelajaran</h1>
+            <p class="subtitle">Koleksi Game Interaktif untuk Anak PAUD</p>
+            <p class="author">Dibuat oleh: [Nama Anda] - PTP</p>
+        </header>
+
+        <!-- Filter Buttons -->
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterGames('semua')">Semua Game</button>
+            <button class="filter-btn" onclick="filterGames('warna')">Warna</button>
+            <button class="filter-btn" onclick="filterGames('angka')">Angka</button>
+            <button class="filter-btn" onclick="filterGames('bentuk')">Bentuk</button>
+            <button class="filter-btn" onclick="filterGames('huruf')">Huruf</button>
+        </div>
+
+        <!-- Games Grid -->
+        <div class="games-grid" id="gamesGrid">
+            <!-- Game 1: Tebak Warna -->
+            <div class="game-card" data-category="warna">
+                <div class="game-image">🎈</div>
+                <div class="game-content">
+                    <span class="game-category">Warna</span>
+                    <h3 class="game-title">Game Tebak Warna</h3>
+                    <p class="game-description">
+                        Anak-anak belajar mengenal warna dengan cara yang menyenangkan! 
+                        Klik balon sesuai warna yang disebutkan.
+                    </p>
+                    <button class="play-btn" onclick="playGame('games/game-warna.html')">
+                        🎮 Main Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game 2: Mengenal Angka (Contoh - belum dibuat) -->
+            <div class="game-card" data-category="angka">
+                <div class="game-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    🔢
+                </div>
+                <div class="game-content">
+                    <span class="game-category">Angka</span>
+                    <h3 class="game-title">Mengenal Angka 1-10</h3>
+                    <p class="game-description">
+                        Belajar mengenal dan menghitung angka 1 sampai 10 dengan cara yang interaktif dan menyenangkan.
+                    </p>
+                    <button class="play-btn" onclick="alert('Game ini sedang dalam pengembangan! 🚧')">
+                        🚧 Segera Hadir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game 3: Mengenal Bentuk (Contoh - belum dibuat) -->
+            <div class="game-card" data-category="bentuk">
+                <div class="game-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    ⬛
+                </div>
+                <div class="game-content">
+                    <span class="game-category">Bentuk</span>
+                    <h3 class="game-title">Mengenal Bentuk Geometri</h3>
+                    <p class="game-description">
+                        Kenali berbagai bentuk geometri dasar seperti lingkaran, segitiga, persegi, dan lainnya.
+                    </p>
+                    <button class="play-btn" onclick="alert('Game ini sedang dalam pengembangan! 🚧')">
+                        🚧 Segera Hadir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game 4: Mengenal Huruf (Contoh - belum dibuat) -->
+            <div class="game-card" data-category="huruf">
+                <div class="game-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    🔤
+                </div>
+                <div class="game-content">
+                    <span class="game-category">Huruf</span>
+                    <h3 class="game-title">Belajar Alfabet A-Z</h3>
+                    <p class="game-description">
+                        Mengenal huruf alfabet dari A sampai Z dengan suara dan gambar yang menarik.
+                    </p>
+                    <button class="play-btn" onclick="alert('Game ini sedang dalam pengembangan! 🚧')">
+                        🚧 Segera Hadir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tambahkan game lainnya di sini -->
+        </div>
+
+        <!-- Empty State (tersembunyi secara default) -->
+        <div class="empty-state hidden" id="emptyState">
+            <h2>😊 Belum Ada Game di Kategori Ini</h2>
+            <p>Game sedang dalam pengembangan. Cek lagi nanti ya!</p>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 Katalog Game Pembelajaran PAUD</p>
+            <p>Dibuat dengan ❤️ untuk pendidikan anak Indonesia</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Butuh bantuan? <a href="mailto:email@sekolah.com">Hubungi Kami</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Filter Games Function
+        function filterGames(category) {
+            const cards = document.querySelectorAll('.game-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            const emptyState = document.getElementById('emptyState');
+            let visibleCount = 0;
+
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter cards
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                
+                if (category === 'semua' || cardCategory === category) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Show empty state if no games visible
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+
+        // Play Game Function
+        function playGame(gameUrl) {
+            // Open game in new tab
+            window.open(gameUrl, '_blank');
+        }
+
+        // Speak function for text-to-speech
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID';
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Welcome message
+        window.addEventListener('load', () => {
+            speak('Selamat datang di katalog game pembelajaran PAUD!');
+        });
+    </script>
+</body>
+</html>
